@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426"><meta name="description" content="Sistem Antrian BBM SPBU 24331116 Bacang">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>Sistem Antrian BBM | SPBU 24331116</title>
+</head>
+<body>
+<div class="ambient"><i></i><i></i><i></i></div>
+<section id="authView" class="auth-wrap">
+  <div class="auth-card glass">
+    <div class="brand"><div class="brand-mark">⛽</div><div><b>ANTRIAN BBM</b><small>SPBU 24331116 · BACANG</small></div></div>
+    <h1>Selamat datang</h1><p class="muted">Login untuk mengambil nomor antrean. Daftar akun dan kendaraan satu kali.</p>
+    <form id="loginForm"><label>Username<input name="username" autocomplete="username" required placeholder="Username"></label><label>Password<input name="password" type="password" autocomplete="current-password" required placeholder="Password"></label><button class="btn primary wide">Masuk ke dashboard <span>→</span></button></form>
+    <div class="auth-links"><button class="link" id="showRegister">Daftar pengguna</button><button class="link" id="showReset">Lupa password?</button></div><div class="auth-links"><a class="link" href="register.html">Pendaftaran antrean pelanggan ↗</a><a class="link" href="display.html">Display antrean ↗</a></div>
+    <form id="registerForm" class="hidden">
+      <label>Nama pemilik<input name="fullName" required></label>
+      <label>Email<input name="email" type="email" required></label>
+      <label>Nomor telepon / WhatsApp<input name="phone" type="tel" required></label>
+      <label>NIK / Nomor STNK<input name="identityNo" required></label>
+      <label>Nomor polisi<input name="plate" placeholder="BN 1234 XX" required></label>
+      <label>Jenis kendaraan<select name="category" id="signupCategory" required></select></label>
+      <label>Foto kendaraan (opsional, maks. 1 MB)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <label>Username<input name="username" autocomplete="username" required></label>
+      <label>Password (min. 10 karakter)<input name="password" type="password" minlength="10" autocomplete="new-password" required></label>
+      <p id="signupGpsStatus" class="muted">Lokasi GPS akan diambil otomatis saat mendaftar. Izinkan akses lokasi perangkat.</p>
+      <label class="checkline"><input type="checkbox" name="locationConsent" required> Saya setuju koordinat lokasi disimpan untuk layanan antrean.</label>
+      <button class="btn primary wide">Daftar akun & kendaraan</button>
+      <button type="button" class="link backLogin">Kembali ke login</button>
+    </form>
+    <form id="resetForm" class="hidden"><label>Email akun<input name="email" type="email" required></label><button class="btn primary wide">Kirim permintaan reset</button><button type="button" class="link backLogin">Kembali ke login</button></form>
+    <div id="authMessage" class="message"></div>
+  </div>
+  <p class="footnote">Layanan digital SPBU Bacang · Pangkalpinang</p>
+</section>
+<div id="appView" class="app hidden">
+  <aside class="sidebar glass" id="sidebar">
+    <div class="brand"><div class="brand-mark">⛽</div><div><b>ANTRIAN BBM</b><small>SPBU 24331116</small></div></div>
+    <div class="profile"><div class="avatar" id="avatar">A</div><div><b id="profileName">Administrator</b><small id="profileRole">SUPER ADMIN</small></div></div>
+    <nav id="nav">
+      <button class="nav-item active" data-page="overview">◫ <span>Dashboard</span></button>
+      <button class="nav-item" data-page="queue">▤ <span>Data Antrian</span></button>
+      <button class="nav-item" data-page="vehicles">🚘 <span>Master Kendaraan</span></button>
+      <button class="nav-item" data-page="users">♙ <span>Pengguna & Hak Akses</span></button>
+      <button class="nav-item" data-page="settings">⚙ <span>Pengaturan</span></button>
+      <button class="nav-item" data-page="reports">▥ <span>Laporan</span></button>
+      <button class="nav-item" data-page="audit">◷ <span>Audit Aktivitas</span></button>
+      <a class="nav-item" href="register.html">＋ <span>Pendaftaran Pelanggan</span></a>
+      <a class="nav-item" href="display.html">▣ <span>Display Antrean Publik</span></a>
+    </nav>
+    <div class="side-bottom"><button id="themeToggle" class="nav-item">◐ <span>Mode terang/gelap</span></button><button id="logoutBtn" class="nav-item danger">↪ <span>Keluar</span></button><small>v1.0.0 · Google Sheets</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button id="menuToggle" class="icon-btn">☰</button><div><small class="muted">SPBU PERTAMINA · BACANG PANGKALPINANG</small><h2 id="pageTitle">Dashboard</h2></div><div class="top-actions"><span class="live"><i></i> Terhubung</span><span id="todayLabel" class="muted"></span></div></header>
+    <section id="pageContent" class="content"><div class="skeleton"></div></section>
+  </main>
+</div>
+<main id="customerView" class="public-shell hidden">
+  <header class="public-head"><div class="brand"><div class="brand-mark">⛽</div><div><b>ANTRIAN BBM</b><small>SPBU 24331116 · BACANG</small></div></div><button id="customerLogoutBtn" class="btn secondary small">Keluar</button></header>
+  <section class="public-card glass">
+    <div class="eyebrow">PORTAL PELANGGAN</div><h1>Ambil nomor antrean</h1>
+    <p class="muted">Pilih tanggal pelayanan yang tersedia. Data akun dan kendaraan cukup didaftarkan satu kali.</p>
+    <div id="customerVehicleSummary" class="panel"></div>
+    <form id="customerQueueForm" class="field-grid">
+      <div class="field"><label>Tanggal pelayanan</label><select name="date" id="customerDate" required></select></div>
+      <div class="field"><label>Jenis BBM</label><select name="fuelType" id="customerFuelType" required></select></div>
+      <div class="field full"><label class="checkline"><input type="checkbox" name="locationConsent" required> Saya mengizinkan lokasi perangkat digunakan saat mengambil antrean.</label></div>
+      <div id="customerQuotaInfo" class="field full muted"></div>
+      <div class="field full"><button id="customerQueueSubmit" class="btn primary wide">Ambil nomor antrean</button></div>
+    </form>
+    <div id="customerMessage" class="message"></div><div id="customerTicketResult" class="ticket-result hidden"></div>
+    <div class="panel"><h3>Antrean kendaraan Anda</h3><div id="customerReservations" class="empty">Memuat data...</div></div>
+  </section>
+</main>
+<div id="modalRoot"></div><div id="toast" class="toast"></div>
+<script src="config.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" referrerpolicy="no-referrer"></script><script src="app.js"></script>
+</body></html>

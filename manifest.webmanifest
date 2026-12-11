@@ -1,0 +1,9 @@
+{
+  "name": "Sistem Antrian BBM SPBU 24331116",
+  "short_name": "Antrian BBM",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#071426",
+  "theme_color": "#071426",
+  "icons": []
+}
